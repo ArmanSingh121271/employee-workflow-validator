@@ -1,0 +1,203 @@
+{
+  "project": {
+    "id": "proj-alpha",
+    "name": "Q4 Payroll & Compliance Pipeline",
+    "description": "End-to-end employee workflow validation project across 5 specialized agents.",
+    "owner_id": "manager-1"
+  },
+  "employees": [
+    {
+      "id": "emp-1",
+      "display_name": "Employee 1 - Alice Chen",
+      "role_or_department": "Core Calculation Engine"
+    },
+    {
+      "id": "emp-2",
+      "display_name": "Employee 2 - Bob Patel",
+      "role_or_department": "Schema & Data Engineering"
+    },
+    {
+      "id": "emp-3",
+      "display_name": "Employee 3 - Clara Gomez",
+      "role_or_department": "API Gateway Team"
+    },
+    {
+      "id": "emp-4",
+      "display_name": "Employee 4 - David Kim",
+      "role_or_department": "Business Compliance"
+    },
+    {
+      "id": "emp-5",
+      "display_name": "Employee 5 - Elena Rossi",
+      "role_or_department": "Release Packaging"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Implement Payroll Calculator Module",
+      "description": "Write Python functions compute_net_pay(gross, tax_rate) and validate inputs.",
+      "assigned_employee_id": "emp-1",
+      "priority": "HIGH",
+      "acceptance_criteria": "Must compute accurate net pay and raise ValueError for negative values.",
+      "dependencies": [],
+      "test_cases": [
+        {
+          "id": "tc-1-1",
+          "name": "Standard Net Pay Calculation",
+          "description": "Verify compute_net_pay(1000, 0.2) returns 800.0",
+          "test_type": "python_function",
+          "input_data": {
+            "function": "compute_net_pay",
+            "args": [1000, 0.2]
+          },
+          "expected_result": 800.0,
+          "is_mandatory": true,
+          "timeout_seconds": 5,
+          "enabled": true
+        },
+        {
+          "id": "tc-1-2",
+          "name": "Reject Negative Gross Salary",
+          "description": "Verify compute_net_pay raises ValueError on negative gross",
+          "test_type": "error_handling",
+          "input_data": {
+            "function": "compute_net_pay",
+            "args": [-100, 0.2]
+          },
+          "expected_result": {
+            "exception": "ValueError"
+          },
+          "is_mandatory": true,
+          "timeout_seconds": 5,
+          "enabled": true
+        },
+        {
+          "id": "tc-1-3",
+          "name": "Optional Zero Tax Check",
+          "description": "Optional check for 0% tax edge case",
+          "test_type": "python_function",
+          "input_data": {
+            "function": "compute_net_pay",
+            "args": [500, 0.0]
+          },
+          "expected_result": 500.0,
+          "is_mandatory": false,
+          "timeout_seconds": 5,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "task-2",
+      "title": "Produce Employee Ledger Schema",
+      "description": "Submit a structured JSON ledger payload matching required keys and types.",
+      "assigned_employee_id": "emp-2",
+      "priority": "MEDIUM",
+      "acceptance_criteria": "JSON must contain employee_id, period, total_paid, and entries list.",
+      "dependencies": [],
+      "test_cases": [
+        {
+          "id": "tc-2-1",
+          "name": "Ledger Structure Validation",
+          "description": "Validate required keys and data types",
+          "test_type": "data_structure",
+          "input_data": {},
+          "expected_result": {
+            "type": "dict",
+            "required_keys": ["employee_id", "period", "total_paid", "entries"],
+            "field_types": {
+              "employee_id": "str",
+              "period": "str",
+              "total_paid": "float",
+              "entries": "list"
+            }
+          },
+          "is_mandatory": true,
+          "timeout_seconds": 5,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "task-3",
+      "title": "Implement Status Endpoint Handler",
+      "description": "Provide handle_request(method, path, payload) returning HTTP 200 status payload.",
+      "assigned_employee_id": "emp-3",
+      "priority": "MEDIUM",
+      "acceptance_criteria": "Must return status_code 200 with healthy=True in body.",
+      "dependencies": [],
+      "test_cases": [
+        {
+          "id": "tc-3-1",
+          "name": "GET /status Response Check",
+          "description": "Verify API handler returns 200 and expected body",
+          "test_type": "api_response",
+          "input_data": {
+            "function": "handle_request",
+            "args": ["GET", "/status", {}]
+          },
+          "expected_result": {
+            "status_code": 200,
+            "required_body_keys": ["healthy", "version"]
+          },
+          "is_mandatory": true,
+          "timeout_seconds": 5,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "task-4",
+      "title": "Verify Payroll Compliance Rules",
+      "description": "Evaluate business compliance rules after payroll calculator approval.",
+      "assigned_employee_id": "emp-4",
+      "priority": "HIGH",
+      "acceptance_criteria": "Total net pay must be >= 0 and currency must be USD.",
+      "dependencies": ["task-1"],
+      "test_cases": [
+        {
+          "id": "tc-4-1",
+          "name": "Compliance Business Rules",
+          "description": "Check net_pay >= 0 and currency == USD",
+          "test_type": "business_rules",
+          "input_data": {},
+          "expected_result": {
+            "rules": [
+              {"field": "net_pay", "op": ">=", "value": 0},
+              {"field": "currency", "op": "==", "value": "USD"}
+            ]
+          },
+          "is_mandatory": true,
+          "timeout_seconds": 5,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "task-5",
+      "title": "Assemble Release Artifact Bundle",
+      "description": "Deliver final release file bundle once schema and compliance tasks are approved.",
+      "assigned_employee_id": "emp-5",
+      "priority": "CRITICAL",
+      "acceptance_criteria": "Bundle must include README.md and manifest.json.",
+      "dependencies": ["task-2", "task-4"],
+      "test_cases": [
+        {
+          "id": "tc-5-1",
+          "name": "Required Release Files",
+          "description": "Ensure README.md and manifest.json exist and are non-empty",
+          "test_type": "required_files",
+          "input_data": {},
+          "expected_result": {
+            "files": ["README.md", "manifest.json"],
+            "non_empty": true
+          },
+          "is_mandatory": true,
+          "timeout_seconds": 5,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}
